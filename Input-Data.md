@@ -21,15 +21,20 @@ OSNMAlib gets the navigation bits and complementary data encapsulated in a `Data
 * `tow` [int] - Time of Week in seconds of when the navigation data was transmitted.
 * `nav_bits` [BitArray] - The 240 navigation data bits concerning a nominal page. Some of these bits are of no use by OSNMAlib so they can be filled with 0, but the software expects the full page. The parameter shall be a [BitArray object](https://pypi.org/project/bitarray/).
 * `band` [str] - Optional parameter to specify the band form which the navigation bits come from. Currently, OSNMAlib only supports I/NAV data, but in the future F/NAV may be of interest. Possible values are `GAL_L1BC` for I/NAV and `GAL_E5b` for F/NAV. Defaults to `GAL_L1BC`.
-* `crc` [bool] - Optional parameter to specify if the page passed the CRC integrity. Defaults to `True`.
+* `crc` [bool] - Optional parameter to specify if the page passed the CRC verification. Defaults to `True`.
 
 The code implementing this class can be found [here](https://github.com/Algafix/OSNMA/blob/f65f48559a36adb3749eb3691035cce28e8c33c6/osnma/receiver/input.py#L21).
 
 Iterator
 ---
 
+The data reception of OSNMAlib is abstracted behind an [iterator](https://realpython.com/python-iterators-iterables/). The software receiving loop expects at each iteration a `DataFormat` object and an index.
 
+In Python, an iterator is an object which implements the iterator protocol, which consists of the methods 
+`__iter__()` and `__next__()`. The `__iter__()` method allows to do some initializing, but must always return the 
+iterator object itself. The `__next__()` method also allows to do operations and must return the next item in the 
+sequence.
 
-
+Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards.
 
 
