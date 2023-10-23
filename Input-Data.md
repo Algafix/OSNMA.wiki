@@ -35,7 +35,7 @@ In Python, an iterator is an object which implements the iterator protocol, whic
 iterator object itself. The `__next__` method also allows to do operations and must return the next item in the 
 sequence.
 
-Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards. The `__next__` method should also return an iteration index that is used for synchronism. 
+Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards. The `__next__` method should also return an iteration index that is used for synchronism (deprecated mechanism, to be removed but still required). 
 
 ```
 def __next__(self) -> (int, DataFormat):
