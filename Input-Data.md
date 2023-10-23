@@ -14,6 +14,13 @@ Implementation
 `DataFormat` object
 ---
 
+OSNMAlib gets the navigation bits and complementary data encapsulated in a `DataFormat` object. This object accepts as mandatory parameters the satellite ID, the GNSS time and the navigation data.
+
+* `svid` [int] - ID of the satellite transmitting the navigation data. Valid values: [1,36]
+* `wn` [int] - Week number of when the navigation data was transmitted with respect to Galileo start time.
+* `tow` [int] - Time of Week in seconds of when the navigation data was transmitted.
+* `nav_bits` [BitArray] - The 240 navigation data bits concerning a nominal page. Some of these bits are of no use by OSNMAlib so they can be filled with 0, but the software expects the full page. The parameter shall be a [BitArray object](https://pypi.org/project/bitarray/).
+
 
 Iterator
 ---
