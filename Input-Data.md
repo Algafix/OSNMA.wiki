@@ -40,24 +40,24 @@ Therefore, any data input class must implement the iterator interface and do the
 Already Implemented Inputs
 ===
 
-SFB from file
+SBF from file
 ---
-
 TBC
 
 SBF live
 ---
-
 TBC
 
-gallon Network
+galmon Network
 ---
-
 TBC
 
 Official Test Vectors
 ---
+TBC
 
+SBF ASCII
+---
 TBC
 
 
