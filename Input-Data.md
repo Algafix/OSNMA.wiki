@@ -31,11 +31,16 @@ Iterator
 The data reception of OSNMAlib is abstracted behind an [iterator](https://realpython.com/python-iterators-iterables/). The software receiving loop expects at each iteration a `DataFormat` object and an index.
 
 In Python, an iterator is an object which implements the iterator protocol, which consists of the methods 
-`__iter__()` and `__next__()`. The `__iter__()` method allows to do some initializing, but must always return the 
-iterator object itself. The `__next__()` method also allows to do operations and must return the next item in the 
+`__iter__` and `__next__`. The `__iter__` method allows to do some initializing, but must always return the 
+iterator object itself. The `__next__` method also allows to do operations and must return the next item in the 
 sequence.
 
-Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards.
+Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards. The `__next__` method should also return an iteration index that is used for synchronism. 
+
+```
+def __next__(self) -> (int, DataFormat):
+...
+```
 
 Already Implemented Inputs
 ===
