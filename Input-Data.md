@@ -23,6 +23,7 @@ OSNMAlib gets the navigation bits and complementary data encapsulated in a `Data
 * `band` [str] - Optional parameter to specify the band form which the navigation bits come from. Currently, OSNMAlib only supports I/NAV data, but in the future F/NAV may be of interest. Possible values are `GAL_L1BC` for I/NAV and `GAL_E5b` for F/NAV. Defaults to `GAL_L1BC`.
 * `crc` [bool] - Optional parameter to specify if the page passed the CRC integrity. Defaults to `True`.
 
+The code implementing this class can be found [here](https://github.com/Algafix/OSNMA/blob/f65f48559a36adb3749eb3691035cce28e8c33c6/osnma/receiver/input.py#L21).
 
 Iterator
 ---
