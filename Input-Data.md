@@ -20,6 +20,8 @@ OSNMAlib gets the navigation bits and complementary data encapsulated in a `Data
 * `wn` [int] - Week number of when the navigation data was transmitted with respect to Galileo start time.
 * `tow` [int] - Time of Week in seconds of when the navigation data was transmitted.
 * `nav_bits` [BitArray] - The 240 navigation data bits concerning a nominal page. Some of these bits are of no use by OSNMAlib so they can be filled with 0, but the software expects the full page. The parameter shall be a [BitArray object](https://pypi.org/project/bitarray/).
+* `band` [str] - Optional parameter to specify the band form which the navigation bits come from. Currently, OSNMAlib only supports I/NAV data, but in the future F/NAV may be of interest. Possible values are `GAL_L1BC` for I/NAV and `GAL_E5b` for F/NAV. Defaults to `GAL_L1BC`.
+* `crc` [bool] - Optional parameter to specify if the page passed the CRC integrity. Defaults to `True`.
 
 
 Iterator
