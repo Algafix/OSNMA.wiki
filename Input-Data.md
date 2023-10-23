@@ -37,4 +37,30 @@ sequence.
 
 Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards.
 
+Already Implemented Inputs
+===
+
+SFB from file
+---
+
+TBC
+
+SBF live
+---
+
+TBC
+
+gallon Network
+---
+
+TBC
+
+Official Test Vectors
+---
+
+TBC
+
+
+
+
 
