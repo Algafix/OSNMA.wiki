@@ -23,23 +23,35 @@ OSNMAlib gets the navigation bits and complementary data encapsulated in a `Data
 * `band` [str] - Optional parameter to specify the band form which the navigation bits come from. Currently, OSNMAlib only supports I/NAV data, but in the future F/NAV may be of interest. Possible values are `GAL_L1BC` for I/NAV and `GAL_E5b` for F/NAV. Defaults to `GAL_L1BC`.
 * `crc` [bool] - Optional parameter to specify if the page passed the CRC verification. Defaults to `True`.
 
-The code implementing this class can be found [here](https://github.com/Algafix/OSNMA/blob/f65f48559a36adb3749eb3691035cce28e8c33c6/osnma/receiver/input.py#L21).
+The code implementing this class can be found [here](https://github.com/Algafix/OSNMA/blob/aacd57e80a47bf928fe415142753f49f92384690/osnma/input_formats/base_classes.py#L20).
 
 Iterator
 ---
 
-The data reception of OSNMAlib is abstracted behind an [iterator](https://realpython.com/python-iterators-iterables/). The software receiving loop expects at each iteration a `DataFormat` object and an index.
+The data reception of OSNMAlib is abstracted behind an [iterator](https://realpython.com/python-iterators-iterables/). The software receiving loop expects at each iteration a `DataFormat` object.
 
 In Python, an iterator is an object which implements the iterator protocol, which consists of the methods 
 `__iter__` and `__next__`. The `__iter__` method allows to do some initializing, but must always return the 
 iterator object itself. The `__next__` method also allows to do operations and must return the next item in the 
 sequence.
 
-Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards. The `__next__` method should also return an iteration index that is used for synchronism (deprecated mechanism, to be removed but still required). 
+Therefore, any data input class must implement the iterator interface and do the internal operations to provide a `DataFormat` object for every nominal page with a GNSS time that never goes backwards. For that purpose, the abstract class `PageIterator` is provided [here](https://github.com/Algafix/OSNMA/blob/aacd57e80a47bf928fe415142753f49f92384690/osnma/input_formats/base_classes.py#L69C7-L69C19).
+
+Of course, you are free to implement any extra feature in the iterator (filter by satellite number, connect to an IP, etc) as long as you implement the iterator methods.
 
 ```
-def __next__(self) -> (int, DataFormat):
-...
+class PageIterator:
+    """
+    Abstract class to be implemented by any input format
+    """
+    def __init__(self):
+        pass
+
+    def __iter__(self) -> 'PageIterator':
+        return self
+
+    def __next__(self) -> 'DataFormat':
+        pass
 ```
 
 Already Implemented Inputs
