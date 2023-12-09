@@ -24,9 +24,9 @@ OSNMAlib Start Sequence
 ===
 
 Based on the cryptographic material provided to OSNMAlib in the configuration dictionary, it will be set in one of the 3 start states defined in the ICD.
-* Cold Start: OSNMAlib has no Public Key saved, it needs to be retrieved from the OSNMA message.
-* Warm Start: OSNMAlib has a Public Key saved and verified, but it is missing the Tesla KROOT. It needs to be retrieved from the OSNMA message.
-* Hot Start: OSNMAlib has a Public Key and a Tesla KROOT saved and verified, but it needs to be sure the KROOT is still useful.
+* **Cold Start**: OSNMAlib has no Public Key saved, it needs to be retrieved from the OSNMA message.
+* **Warm Start**: OSNMAlib has a Public Key saved and verified, but it is missing the Tesla KROOT. It needs to be retrieved from the OSNMA message.
+* **Hot Start**: OSNMAlib has a Public Key and a Tesla KROOT saved and verified, but it needs to be sure the KROOT is still useful.
 
 ![receiver_start_chart_updated](https://github.com/Algafix/OSNMA/assets/26028451/ef717a61-ba3f-452d-9520-67025e4b2acd)
 
