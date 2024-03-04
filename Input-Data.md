@@ -69,13 +69,10 @@ galmon Network
 ---
 TBC
 
-Official Test Vectors
+GNSS-SDR
 ---
-TBC
+https://osnmalib.eu/raw_files/bladerf_8bit_4Msps.bin
 
-SBF ASCII
----
-TBC
 
 
 
