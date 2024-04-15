@@ -54,25 +54,47 @@ class PageIterator:
         pass
 ```
 
-Already Implemented Inputs
+Implemented Inputs
 ===
 
-SBF from file
+SBF file
 ---
-TBC
+If the custom navigation data is available in Septentrio Binary Format (SBF) file, the receiver already includes the input 
+iterator `SBF` to handle it. The SBF file used needs to contain the block with the raw Galileo INAV bits (GALRawINAV)
+so OSNMAlib can process them.
+
+We are also including the iterator `SBFAscii` for the cases where the GALRawINAV
+data is in SBF ascii mode (converted from an SBF file using the official tools).
+
+Both can be found [here](https://github.com/Algafix/OSNMA/blob/master/osnma/input_formats/input_sbf.py).
 
 SBF live
 ---
-TBC
 
-galmon Network
+The SBF live input uses the same parser as the SBF file but reads the binary data from a TCP socket.
+There are 2 variations of the input based on the TCP logging options of the Septentrio receiver:
+* SBFLive: Connects to a _host_ and _port_ and starts reading SBF data.
+* SBFLiveServer: Opens a TCP server at _host_ and _port_. When a connection is received, it starts to read SBF data.
+
+
+galmon network
 ---
-TBC
+The _galmon network_ is an open-source project that aggregates GNSS data from receivers around the globe for monitoring purposes. They have a dashboard for the main GNSS constellations and signals, with live information about the satellite status and data transmitted. Any user can contribute or receive data from the distributed network; hence, it is a very nice way to use OSNMAlib without any receiver.
+
+Explicitly for the dissemination of OSNMA data bits, they facilitate the endpoint 86.82.68.237:10000, where every I/NAV message sent in the network is redirected. The navigation messages are encapsulated using the protobuf standard.
+
+The input format for galmon can be found [here](https://github.com/Algafix/OSNMA/blob/master/osnma/input_formats/input_galmon.py). The input module not only parses the protobuf format but also fixes some problems in the network (TOW jumps and wrong estimation of word type 16 TOW).
+
+An example of how to use the input is provided [here](https://github.com/Algafix/OSNMA/blob/master/live_galmon_run/run.py).
+
 
 GNSS-SDR
 ---
 https://osnmalib.eu/raw_files/bladerf_8bit_4Msps.bin
 
+u-blox Receiver
+---
+TBC
 
 
 
