@@ -90,6 +90,11 @@ An example of how to use the input is provided [here](https://github.com/Algafix
 
 GNSS-SDR
 ---
+
+[GNSS-SDR](https://gnss-sdr.org/) is an open-source GNSS software-defined receiver that supports Galileo. The receiver is highly configurable using a text-based file and completely independent of the radio-frequency front-end used.
+
+To integrate GNSS-SDR with OSNMAlib we need to access the navigation message bits, which is done using the `Galileo_E1B_Telemetry_Decoder` block that decodes the INAV message of E1-B signal component.
+
 https://osnmalib.eu/raw_files/bladerf_8bit_4Msps.bin
 
 u-blox Receiver
