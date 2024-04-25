@@ -93,7 +93,16 @@ GNSS-SDR
 
 [GNSS-SDR](https://gnss-sdr.org/) is an open-source GNSS software-defined receiver that supports Galileo. The receiver is highly configurable using a text-based file and completely independent of the radio-frequency front-end used.
 
-To integrate GNSS-SDR with OSNMAlib we need to access the navigation message bits, which is done using the `Galileo_E1B_Telemetry_Decoder` block that decodes the INAV message of E1-B signal component.
+To integrate GNSS-SDR with OSNMAlib we need to access the navigation message bits, which is done using the `Galileo_E1B_Telemetry_Decoder` block that decodes the INAV message of E1-B signal component. To retrieve the decoded bits we use a monitor block that sends the telemetry decoder information to an IP and UDP port in protobuf format.
+
+The extra lines needed in the configuration file are the following:
+
+```
+TelemetryDecoder_1B.implementation = Galileo_E1B_Telemetry_Decoder
+NavDataMonitor.enable_monitor = true
+NavDataMonitor.client_addresses = 127.0.0.1
+NavDataMonitor.port = 1234
+```
 
 https://osnmalib.eu/raw_files/bladerf_8bit_4Msps.bin
 
