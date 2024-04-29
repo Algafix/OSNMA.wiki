@@ -104,7 +104,7 @@ NavDataMonitor.client_addresses = 127.0.0.1
 NavDataMonitor.port = 1234
 ```
 
-https://osnmalib.eu/raw_files/bladerf_8bit_4Msps.bin
+Within OSNMAlib we have prepared a [folder](https://github.com/Algafix/OSNMA/tree/master/gnss_sdr_run) to run the GNSS-SDR input easily. The folder contains the file `gnss-sdr_galileo_8bit_run.conf` configured to process Galileo and send the navigation data bits to OSNMAlib, and the file `run.py` with the proper iterator configured. The binary file with the raw data for the test run can be downloaded from [here](https://osnmalib.eu/raw_files/bladerf_8bit_4Msps.bin).
 
 u-blox Receiver
 ---
