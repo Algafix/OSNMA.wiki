@@ -17,7 +17,7 @@ Parameters
 * `logs_path [default='']`: Path to the folder where the logs will be saved. If nothing is specified, the same folder as `exec_path` is used.
 * `tag_length [default=40]`: Number of bits from verified tags to accumulate to consider the correspondent navigation data authenticated. The default of 40 bits is equivalent to 1 tag with the current OSNMA configuration.
 * `active_adkd [default=[0, 4, 12]]`: ADKD types that OSNMAlib should try to verify.
-* `TL [default=30]`: Loose time synchronization requirement for a secure OSNMA protocol initialization. Default to 30 seconds (the maximum to authenticate all ADKD types). Set it to what your receiver can guarantee.
+* `TS [default=30]`: Loose time synchronization requirement for a secure OSNMA protocol initialization. Default to 30 seconds (the maximum to authenticate all ADKD types). Set it to what your receiver can guarantee.
 * `do_mack_partial_extraction [default=True]`: Extract tags and TESLA keys from partially received sub-frames.
 * `do_tesla_key_regen [default=True]`: Regenerate sub-frame's TESLA Key from partially received segments from different satellites.
 * `do_cop_link_optimization [default=False]`: Use the COP and the IOD fields to link navigation data and tags. Require a reduced TL for maximum performance. More information in the "Improving Galileo OSNMA Time To First Authenticated Fix" paper.
