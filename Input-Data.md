@@ -130,6 +130,8 @@ The Android GNSSLogger app logs several official Android GNSS API messages in AS
 
 As with other input modules discussed, we can use other logging sentences to extract the time. However, these other sentences are somewhat chaotic and don't follow a consistent order relative to the Nav sentence. The two reliable sentences that we decided to use for time-keeping are AGC and Raw.
 
-There are two last remarks for this input module. The first one is that the message type indicated in the Nav sentence does not distinguish between the I/NAV coming from E1-B or from E5b-I, and thus, it may become problematic for dual-frequency smartphones. The second remark is that different GNSS chipsets report the navigation data slightly differently. In our research, we have found inconsistencies between broadcom and mediatek chipsets. You should indicate the manufacturer of your GNSS chipset in the input module.
+There are two last remarks for this input module:
+- The message type indicated in the Nav sentence does not distinguish between I/NAV coming from E1-B and E5b-I, and thus it may become problematic for dual-frequency smartphones (we haven't seen it yet).
+- Different GNSS chipsets report the navigation data differently. We have implemented automatic format detection based on the data we have seen in our research. Feel free to open an issue with your data if it does not work properly with our parser.
 
 
